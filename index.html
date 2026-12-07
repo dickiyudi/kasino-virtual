@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StakeSim Virtual — Kasino &amp; Sportsbook Koin Virtual Gratis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= HEADER STICKY ================= -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="Menu">☰</button>
+      <div id="brandLogo" class="brand-logo">
+        <span class="logo-mark">S</span>
+        <span>StakeSim</span>
+        <span class="brand-badge">Koin Virtual</span>
+      </div>
+      <nav class="top-nav">
+        <button data-route="lobby" class="active">Kasino</button>
+        <button data-route="sportsbook">Olahraga</button>
+        <button data-route="promos">Promosi</button>
+        <button data-route="vip">VIP</button>
+      </nav>
+    </div>
+
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="hdrSearchInput" type="search" placeholder="Cari game (Crash, Mines, Plinko, Slot)...">
+    </div>
+
+    <div class="header-right">
+      <div class="wallet-pill">
+        <button id="hdrBalanceBtn" class="wallet-balance-btn" title="Buka Dompet">
+          <span class="coin-dot">K</span>
+          <span id="hdrBalance">1.000</span>
+        </button>
+        <button id="hdrPlusBtn" class="wallet-plus-btn" title="Isi Ulang Gratis">+</button>
+      </div>
+      <button id="hdrWalletBtn" class="btn btn-blue btn-sm">Dompet</button>
+      <button id="hdrAuthBtn" class="btn btn-secondary btn-sm">🦊 Masuk</button>
+      <button id="hdrSoundBtn" class="icon-btn" title="Suara On/Off">🔊</button>
+      <button id="hdrNotifBtn" class="icon-btn" title="Notifikasi">
+        🔔<span id="hdrNotifDot" class="badge-dot"></span>
+      </button>
+      <button id="hdrChatBtn" class="icon-btn" title="Chat Publik">💬</button>
+    </div>
+  </header>
+
+  <!-- ================= APP SHELL ================= -->
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR KIRI -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-section-title">Navigasi Utama</div>
+      <button class="nav-item active" data-route="lobby"><span class="nav-item-left"><span>🎰</span><span>Kasino</span></span></button>
+      <button class="nav-item" data-route="sportsbook"><span class="nav-item-left"><span>⚽</span><span>Olahraga</span></span></button>
+      <button class="nav-item" data-route="catalog" data-cat="Originals"><span class="nav-item-left"><span>⚡</span><span>Originals</span></span><span class="nav-count">13</span></button>
+      <button class="nav-item" data-route="catalog" data-cat="Slot"><span class="nav-item-left"><span>🍒</span><span>Slot</span></span></button>
+      <button class="nav-item" data-route="livecasino"><span class="nav-item-left"><span>🎥</span><span>Live Casino</span></span></button>
+      <button class="nav-item" data-route="catalog" data-cat="Meja"><span class="nav-item-left"><span>🃏</span><span>Meja</span></span></button>
+      <button class="nav-item" data-route="catalog" data-cat="Game Shows"><span class="nav-item-left"><span>🎪</span><span>Game Shows</span></span></button>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Aktivitas &amp; Bonus</div>
+      <button class="nav-item" data-route="catalog" data-cat="Favorit"><span class="nav-item-left"><span>❤️</span><span>Favorit</span></span></button>
+      <button class="nav-item" data-route="history"><span class="nav-item-left"><span>📜</span><span>Riwayat Taruhan</span></span></button>
+      <button class="nav-item" data-route="promos"><span class="nav-item-left"><span>🎁</span><span>Promosi</span></span></button>
+      <button class="nav-item" data-route="vip"><span class="nav-item-left"><span>👑</span><span>VIP Club</span></span></button>
+      <button class="nav-item" data-route="account"><span class="nav-item-left"><span>⚙️</span><span>Akun &amp; Pengaturan</span></span></button>
+      <button class="nav-item" data-route="fair"><span class="nav-item-left"><span>🛡️</span><span>Provably Fair</span></span></button>
+      <button class="nav-item" data-route="forum"><span class="nav-item-left"><span>💬</span><span>Forum</span></span></button>
+      <button class="nav-item" data-route="help"><span class="nav-item-left"><span>❓</span><span>Bantuan</span></span></button>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Provider Game</div>
+      <div id="sidebarProviders"></div>
+
+      <div class="sidebar-divider"></div>
+      <button class="nav-item admin-nav-btn" data-route="admin">
+        <span class="nav-item-left"><span>🛠️</span><span>Panel Admin</span></span>
+      </button>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main id="mainContent" class="main-content"></main>
+
+    <!-- DRAWER CHAT PUBLIK -->
+    <aside id="chatPanel" class="chat-panel">
+      <div class="chat-header">
+        <strong>💬 Chat Publik (ID)</strong>
+        <div style="display:flex;gap:6px;">
+          <button id="chatRainBtn" class="btn btn-primary btn-sm" title="Bagikan Koin Rain">🌧️ Rain</button>
+          <button id="chatModBtn" class="btn btn-secondary btn-sm">Mod</button>
+          <button id="chatCloseBtn" class="btn btn-secondary btn-sm">✕</button>
+        </div>
+      </div>
+      <div class="chat-online-bar">
+        <span><span class="online-dot"></span><span id="chatOnlineCount">5 Pemain Online</span></span>
+        <span>Ketik <code>/tip @nama 50</code></span>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-area">
+        <div class="chat-emoji-row">
+          <button type="button" class="chat-emoji-btn">🔥</button>
+          <button type="button" class="chat-emoji-btn">🚀</button>
+          <button type="button" class="chat-emoji-btn">💎</button>
+          <button type="button" class="chat-emoji-btn">🎉</button>
+          <button type="button" class="chat-emoji-btn">🍀</button>
+          <button type="button" class="chat-emoji-btn">😂</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Tulis pesan atau /tip @RakaJaya 50...">
+          <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL GLOBAL -->
+  <div id="appModal" class="modal-backdrop">
+    <div id="appModalBox" class="modal-box">
+      <div class="modal-head">
+        <strong id="appModalTitle">Judul</strong>
+        <button id="appModalClose" class="btn btn-secondary btn-sm">✕</button>
+      </div>
+      <div id="appModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- MODUL CORE -->
+  <script src="core/sound.js"></script>
+  <script src="core/fair.js"></script>
+  <script src="core/state.js"></script>
+
+  <!-- GAME ORIGINALS (13 GAME TERPISAH PER FILE) -->
+  <script src="games/crash.js"></script>
+  <script src="games/mines.js"></script>
+  <script src="games/plinko.js"></script>
+  <script src="games/dice.js"></script>
+  <script src="games/limbo.js"></script>
+  <script src="games/wheel.js"></script>
+  <script src="games/hilo.js"></script>
+  <script src="games/keno.js"></script>
+  <script src="games/blackjack.js"></script>
+  <script src="games/roulette.js"></script>
+  <script src="games/baccarat.js"></script>
+  <script src="games/videopoker.js"></script>
+  <script src="games/dragontower.js"></script>
+
+  <!-- SLOT, LIVE CASINO & SPORTSBOOK -->
+  <script src="games/slots.js"></script>
+  <script src="games/livecasino.js"></script>
+  <script src="games/sportsbook.js"></script>
+
+  <!-- SOSIAL, ADMIN & APLIKASI UTAMA -->
+  <script src="core/social.js"></script>
+  <script src="core/admin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
